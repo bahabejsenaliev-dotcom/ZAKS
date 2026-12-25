@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отдел регистрации №7</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <main class="game" id="game">
+    <div class="grain"></div>
+    <div class="vignette"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="seal">СР</span>
+        <div>
+          <strong>ОТДЕЛ РЕГИСТРАЦИИ №7</strong>
+          <small>НОЧНАЯ СМЕНА · ГОРОДСКОЙ ЗАГС</small>
+        </div>
+      </div>
+      <div class="shift-status">
+        <span id="nightLabel">НОЧЬ 1</span>
+        <span class="lamp"><i></i> СИСТЕМА АКТИВНА</span>
+      </div>
+    </header>
+
+    <section class="scene">
+      <aside class="phone" aria-label="Служебный телефон">
+        <div class="phone-speaker"></div>
+        <div class="phone-screen">
+          <span>ВНУТР.</span>
+          <strong id="phoneNumber">—</strong>
+        </div>
+        <div class="phone-base"></div>
+      </aside>
+
+      <div class="employee" aria-hidden="true">
+        <div class="employee-head"></div>
+        <div class="employee-neck"></div>
+        <div class="employee-body"></div>
+      </div>
+
+      <div class="desk">
+        <div class="desk-light"></div>
+        <div class="desk-objects">
+          <button class="computer-terminal" id="openArchive" aria-label="Сесть за компьютер">
+            <span class="monitor-top"></span>
+            <span class="monitor-screen"><i></i><i></i><i></i></span>
+            <span class="monitor-neck"></span>
+            <span class="monitor-base"></span>
+            <b>КОМПЬЮТЕР</b>
+          </button>
+
+          <article class="incoming-doc" id="incomingDoc">
+            <div class="doc-header">
+              <span class="doc-seal">РФ</span>
+              <div>
+                <small>МИНИСТЕРСТВО РЕГИСТРАЦИИ</small>
+                <strong>ЗАЯВЛЕНИЕ НА БРАК</strong>
+              </div>
+            </div>
+            <div class="form-grid">
+              <section class="person-card" id="personA"></section>
+              <div class="versus">×</div>
+              <section class="person-card" id="personB"></section>
+            </div>
+            <div class="stamp-box">
+              <span>ПАРА № <b id="pairId">—</b></span>
+              <span id="formStatus">НА ПРОВЕРКЕ</span>
+            </div>
+          </article>
+
+          <div class="desk-lamp">
+            <div class="lamp-shade"></div>
+            <div class="lamp-arm"></div>
+            <div class="lamp-foot"></div>
+          </div>
+        </div>
+
+        <div class="decisions">
+          <button class="decision reject" id="rejectBtn"><span>ОТКАЗАТЬ</span><kbd>F</kbd></button>
+          <button class="decision stamp" id="stampBtn"><span>ЗАРЕГИСТРИРОВАТЬ</span><kbd>J</kbd></button>
+        </div>
+      </div>
+
+      <aside class="night-panel">
+        <div class="clock"><span id="clock">02:17</span><small>НОЧНОЕ ВРЕМЯ</small></div>
+        <div class="queue">
+          <small>ОЧЕРЕДЬ</small>
+          <div class="queue-dots" id="queueDots"></div>
+        </div>
+        <div class="quota">
+          <small>ЗА СМЕНУ</small>
+          <strong><span id="processed">0</span> / <span id="quota">5</span></strong>
+        </div>
+        <button class="end-shift" id="endShift" disabled>Завершить смену</button>
+      </aside>
+    </section>
+
+    <div class="archive-overlay" id="archiveOverlay" aria-hidden="true">
+      <section class="archive-window">
+        <header>
+          <div>
+            <small>ТЕРМИНАЛ РЕГИСТРАЦИИ · КАРТОТЕКА ПАР</small>
+            <h2>Данные заявителей</h2>
+          </div>
+          <button id="closeArchive" aria-label="Вернуться к столу">ВЕРНУТЬСЯ К СТОЛУ</button>
+        </header>
+        <div class="archive-search">
+          <input id="archiveSearch" type="search" placeholder="Введите общий ID пары…">
+          <button id="searchBtn">НАЙТИ ПАРУ</button>
+        </div>
+        <div class="archive-list" id="archiveList"></div>
+      </section>
+    </div>
+
+    <div class="alert" id="alert"></div>
+
+    <div class="intro" id="intro">
+      <div class="intro-card">
+        <span class="intro-kicker">ИНСТРУКТАЖ · НОЧНАЯ СМЕНА</span>
+        <h1>Отдел №7</h1>
+        <p>Сравнивайте заявление с архивной картой: ФИО, фотографии, даты рождения и идентификаторы должны совпадать.</p>
+        <ul>
+          <li>Проверьте документы обоих партнёров</li>
+          <li>Открывайте архив для подтверждения личности</li>
+          <li>Ночью не пропускайте несоответствия</li>
+        </ul>
+        <button id="startBtn">НАЧАТЬ СМЕНУ</button>
+      </div>
+    </div>
+
+    <div class="result-screen" id="resultScreen">
+      <div class="result-card">
+        <small id="resultKicker">СМЕНА ЗАВЕРШЕНА</small>
+        <h1 id="resultTitle">УТРО</h1>
+        <p id="resultText"></p>
+        <button id="restartBtn">НАЧАТЬ НОВУЮ НОЧЬ</button>
+      </div>
+    </div>
+
+    <audio id="ambient" loop preload="auto">
+      <source src="" type="audio/mpeg">
+    </audio>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
